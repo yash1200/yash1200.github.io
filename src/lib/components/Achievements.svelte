@@ -21,6 +21,7 @@
 				<p class="lede">Ranked first in my university both years I competed.</p>
 
 				<table>
+					<caption class="visually-hidden">ICPC rankings by year</caption>
 					<thead>
 						<tr><th scope="col">Year</th><th scope="col">Regionals</th><th scope="col">India</th></tr>
 					</thead>
@@ -36,7 +37,7 @@
 				</table>
 			</div>
 
-			<ul class="side">
+			<ul class="side" role="list">
 				<li {@attach reveal(2)}>
 					<span class="icon"><Logo icon={siCodeforces} size={20} /></span>
 					<div>
@@ -47,12 +48,12 @@
 				<li {@attach reveal(3)}>
 					<span class="icon"><Logo icon={siCodechef} size={20} /></span>
 					<div>
-						<p class="value">4<Star size="0.8em" weight="fill" /></p>
+						<p class="value">4<Star size="0.8em" weight="fill" aria-hidden="true" /><span class="visually-hidden"> star</span></p>
 						<p class="label">CodeChef</p>
 					</div>
 				</li>
 				<li {@attach reveal(4)}>
-					<span class="icon"><GraduationCap size={20} /></span>
+					<span class="icon"><GraduationCap size={20} aria-hidden="true" /></span>
 					<div>
 						<p class="school">Jamia Millia Islamia</p>
 						<p class="label">B.Tech, Computer Engineering</p>
@@ -79,7 +80,7 @@
 		padding: clamp(28px, 4vw, 48px);
 	}
 	.big {
-		font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+		font-size: clamp(1.75rem, 0.875rem + 2.3vw, 2.75rem);
 		font-weight: 600;
 		letter-spacing: -0.035em;
 		line-height: 1.1;
@@ -114,7 +115,7 @@
 	td {
 		padding-block: 18px;
 		text-align: left;
-		font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+		font-size: clamp(1.5rem, 0.75rem + 1.75vw, 2.25rem);
 		font-weight: 600;
 		letter-spacing: -0.03em;
 	}
@@ -128,7 +129,7 @@
 
 	.side {
 		display: grid;
-		border-left: 1px solid var(--line);
+		border-inline-start: 1px solid var(--line);
 	}
 	.side li {
 		display: flex;
@@ -153,7 +154,7 @@
 		display: flex;
 		align-items: center;
 		gap: 2px;
-		font-size: clamp(2rem, 3.4vw, 2.75rem);
+		font-size: clamp(2rem, 1rem + 2.2vw, 2.75rem);
 		font-weight: 600;
 		letter-spacing: -0.04em;
 		line-height: 1;
@@ -179,12 +180,12 @@
 		margin-top: 0;
 	}
 
-	@media (max-width: 899px) {
+	@container (max-width: 851px) {
 		.panel {
 			grid-template-columns: 1fr;
 		}
 		.side {
-			border-left: 0;
+			border-inline-start: 0;
 			border-top: 1px solid var(--line);
 		}
 	}

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '@fontsource-variable/geist';
 	import '@fontsource-variable/geist-mono';
+	import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
@@ -10,6 +11,9 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<!-- Only the Latin Geist file: every line above the fold uses it -->
+	<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={geistLatin} />
+	<link rel="canonical" href="https://yash1200.github.io/" />
 	<title>Yash Johri, full-stack & AI engineer</title>
 	<meta
 		name="description"

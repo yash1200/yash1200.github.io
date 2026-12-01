@@ -18,18 +18,19 @@
 	};
 </script>
 
-<section id="projects">
+<section id="projects" tabindex="-1">
 	<div class="container">
 		<h2 {@attach reveal()}>Things I've built</h2>
 
-		<div class="bento">
+		<ul class="bento" role="list">
 			{#each projects as p, i (p.name)}
+				<li class="slot c{i}">
 				<svelte:element
 					this={p.href ? 'a' : 'article'}
 					href={p.href}
 					target={p.href ? '_blank' : undefined}
 					rel={p.href ? 'noreferrer' : undefined}
-					class="cell c{i} tint shell"
+					class="cell tint shell"
 					{@attach spotlight}
 					{@attach reveal(i)}
 				>
@@ -37,7 +38,10 @@
 						<span class="go" aria-hidden="true"><ArrowUpRight size={16} weight="bold" /></span>
 					{/if}
 					{#if p.image}
-						<img class="shot" src={p.image} alt="" width="200" height="200" loading="lazy" />
+						<picture>
+							<source type="image/avif" srcset={p.image.replace(/\.png$/, '.avif')} />
+							<img class="shot" src={p.image} alt="" width="200" height="200" loading="lazy" />
+						</picture>
 					{/if}
 					{#if p.wave}
 						<span class="mark" aria-hidden="true"><Waveform size={160} /></span>
@@ -48,15 +52,16 @@
 					<div class="body">
 						<h3>{p.name}</h3>
 						<p>{p.blurb}</p>
-						<ul>
+						<ul class="tags" role="list">
 							{#each p.tags as tag (tag)}
 								<li>{tag}</li>
 							{/each}
 						</ul>
 					</div>
 				</svelte:element>
+				</li>
 			{/each}
-		</div>
+		</ul>
 	</div>
 </section>
 
@@ -80,6 +85,9 @@
 		grid-column: span 3;
 	}
 
+	.slot {
+		display: grid;
+	}
 	.cell {
 		position: relative;
 		isolation: isolate;
@@ -88,9 +96,6 @@
 		align-items: flex-end;
 		padding: 28px;
 		border-radius: var(--radius);
-		transition:
-			box-shadow 0.6s var(--ease),
-			transform 0.6s var(--ease);
 	}
 	.cell::after {
 		content: '';
@@ -110,9 +115,6 @@
 	}
 	.cell:hover::after {
 		opacity: 1;
-	}
-	a.cell:active {
-		transform: scale(0.99);
 	}
 
 	/* Each tile tints from a different direction. Mystique runs warmer: its warm
@@ -144,43 +146,36 @@
 	.mark {
 		position: absolute;
 		top: -24px;
-		right: -24px;
+		inset-inline-end: -24px;
 		z-index: -1;
 		color: var(--text);
 		opacity: 0.06;
 		rotate: -12deg;
-		transition:
-			rotate 0.8s var(--ease),
-			opacity 0.4s var(--ease);
+		transition: opacity 0.4s var(--ease);
 	}
 	.cell:hover .mark {
-		rotate: 0deg;
 		opacity: 0.1;
 	}
 
 	/* Mystique: the real app icon */
+	picture {
+		display: contents;
+	}
 	.shot {
 		position: absolute;
 		top: clamp(28px, 4vw, 48px);
-		right: clamp(28px, 4vw, 48px);
+		inset-inline-end: clamp(28px, 4vw, 48px);
 		z-index: -1;
 		width: clamp(120px, 15vw, 196px);
 		height: auto;
-		filter: drop-shadow(0 18px 32px rgb(0 0 0 / 0.28));
+		filter: drop-shadow(0 18px 32px var(--icon-drop));
 		rotate: 6deg;
-		transition:
-			rotate 0.8s var(--ease),
-			scale 0.8s var(--ease);
-	}
-	.cell:hover .shot {
-		rotate: 0deg;
-		scale: 1.04;
 	}
 
 	/* Linked tiles: arrow in its own island, bottom-right */
 	.go {
 		position: absolute;
-		right: 22px;
+		inset-inline-end: 22px;
 		bottom: 22px;
 		display: grid;
 		place-items: center;
@@ -191,17 +186,50 @@
 		background: color-mix(in oklab, var(--text) 8%, transparent);
 		box-shadow: inset 0 0 0 1px var(--line);
 		transition:
-			transform 0.6s var(--ease),
 			background-color 0.4s var(--ease),
 			color 0.4s var(--ease);
 	}
 	.cell:hover .go {
-		transform: translate(3px, -3px) scale(1.06);
 		background: var(--accent);
 		color: var(--on-accent);
 	}
 	.cell:has(.go) .body {
-		padding-right: 56px;
+		padding-inline-end: 56px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		a.cell {
+			transition: transform 0.6s var(--ease);
+		}
+		a.cell:active {
+			transform: scale(0.99);
+		}
+		.mark {
+			transition:
+				rotate 0.8s var(--ease),
+				opacity 0.4s var(--ease);
+		}
+		.cell:hover .mark {
+			rotate: 0deg;
+		}
+		.shot {
+			transition:
+				rotate 0.8s var(--ease),
+				scale 0.8s var(--ease);
+		}
+		.cell:hover .shot {
+			rotate: 0deg;
+			scale: 1.04;
+		}
+		.go {
+			transition:
+				transform 0.6s var(--ease),
+				background-color 0.4s var(--ease),
+				color 0.4s var(--ease);
+		}
+		.cell:hover .go {
+			transform: translate(3px, -3px) scale(1.06);
+		}
 	}
 	.body {
 		max-width: 52ch;
@@ -215,7 +243,7 @@
 		letter-spacing: -0.025em;
 	}
 	.c0 h3 {
-		font-size: clamp(2rem, 4vw, 3rem);
+		font-size: clamp(2rem, 1rem + 2.65vw, 3rem);
 		letter-spacing: -0.04em;
 	}
 	p {
@@ -225,13 +253,13 @@
 	.c0 p {
 		font-size: 1.125rem;
 	}
-	ul {
+	.tags {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 6px;
 		margin-top: 18px;
 	}
-	li {
+	.tags li {
 		font-family: var(--mono);
 		font-size: 0.75rem;
 		padding: 4px 10px;
@@ -240,7 +268,7 @@
 		color: var(--muted);
 	}
 
-	@media (max-width: 1023px) {
+	@container (max-width: 975px) {
 		.c0 {
 			grid-column: span 6;
 			grid-row: span 1;
@@ -253,12 +281,14 @@
 			grid-column: span 3;
 		}
 	}
-	@media (max-width: 767px) {
+	@container (max-width: 735px) {
 		.bento {
 			grid-template-columns: 1fr;
 		}
-		.cell {
+		.slot {
 			grid-column: auto !important;
+		}
+		.cell {
 			padding: 24px;
 		}
 		.shot {

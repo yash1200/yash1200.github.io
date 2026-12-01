@@ -4,7 +4,7 @@
 	import GithubLogo from 'phosphor-svelte/lib/GithubLogo'
 </script>
 
-<section class="hero" id="top">
+<section class="hero" id="top" tabindex="-1">
 	<div class="container grid">
 		<div class="copy">
 			<p class="badge fade" style="--t: 0ms">Senior full-stack & AI engineer</p>
@@ -16,7 +16,7 @@
 			<div class="ctas fade" style="--t: 340ms">
 				<a class="btn btn-primary" href="mailto:{email}">
 					Email me <span class="ico"
-						><EnvelopeSimple size={16} weight="bold" /></span
+						><EnvelopeSimple size={16} weight="bold" aria-hidden="true" /></span
 					>
 				</a>
 				<a
@@ -25,34 +25,49 @@
 					target="_blank"
 					rel="noreferrer"
 				>
-					<GithubLogo size={18} weight="light" /> GitHub
+					<GithubLogo size={18} weight="light" aria-hidden="true" /> GitHub
 				</a>
 			</div>
 		</div>
 
 		<!-- Z-axis cascade: ICPC photo tucked behind the portrait, current roles in front -->
 		<div class="stack">
-			<figure class="bezel back drop" style="--t: 420ms">
+			<div class="bezel back drop" style="--t: 420ms">
 				<div class="core">
-					<img
-						src="/icpc.jpg"
-						alt="Yash at ICPC 2019-20, holding a CodeChef frame"
-						width="460"
-						height="460"
-					/>
+					<!-- lazy: hidden below 900px, and lazy images under display:none never load -->
+					<picture>
+						<source type="image/avif" srcset="/icpc.avif" />
+						<img
+							src="/icpc.jpg"
+							alt="Yash at ICPC 2019-20, holding a CodeChef frame"
+							width="460"
+							height="460"
+							loading="lazy"
+							fetchpriority="low"
+						/>
+					</picture>
 				</div>
-			</figure>
-			<figure class="bezel front drop" style="--t: 300ms">
+			</div>
+			<div class="bezel front drop" style="--t: 300ms">
 				<div class="core">
-					<img
-						src="/profile.jpg"
-						alt="Yash Johri smiling at his desk"
-						width="800"
-						height="1000"
-						fetchpriority="high"
-					/>
+					<picture>
+						<source
+							type="image/avif"
+							srcset="/profile-400.avif 400w, /profile-800.avif 800w"
+							sizes="(max-width: 899px) min(420px, 100vw), 400px"
+						/>
+						<img
+							src="/profile.jpg"
+							srcset="/profile-400.jpg 400w, /profile.jpg 800w"
+							sizes="(max-width: 899px) min(420px, 100vw), 400px"
+							alt="Yash Johri smiling at his desk"
+							width="800"
+							height="1000"
+							fetchpriority="high"
+						/>
+					</picture>
 				</div>
-			</figure>
+			</div>
 			<div class="bezel now drop" style="--t: 560ms">
 				<div class="core">
 					<p class="label">
@@ -101,7 +116,8 @@
 	}
 	h1 {
 		margin-top: 28px;
-		font-size: clamp(4rem, 9vw, 8.5rem);
+		font-size: clamp(4rem, 2rem + 6.9vw, 8.5rem);
+		font-size-adjust: cap-height from-font;
 		font-weight: 600;
 		letter-spacing: -0.06em;
 		line-height: 0.88;
@@ -109,7 +125,7 @@
 	.sub {
 		margin-top: 32px;
 		max-width: 40ch;
-		font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+		font-size: clamp(1.0625rem, 0.5rem + 0.85vw, 1.25rem);
 		color: var(--muted);
 		line-height: 1.55;
 	}
@@ -132,9 +148,6 @@
 		position: relative;
 		z-index: 1;
 		rotate: -2deg;
-		transition:
-			rotate 0.9s var(--ease),
-			translate 0.9s var(--ease);
 	}
 	.front .core {
 		aspect-ratio: 4 / 5;
@@ -143,17 +156,17 @@
 		--r: 22px;
 		position: absolute;
 		top: 0;
-		right: -28px;
+		inset-inline-end: -28px;
 		width: 52%;
 		rotate: 7deg;
-		transition:
-			rotate 0.9s var(--ease),
-			translate 0.9s var(--ease);
 	}
 	.back .core {
 		aspect-ratio: 1;
 	}
-	figure img {
+	.core picture {
+		display: contents;
+	}
+	.core img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -163,11 +176,10 @@
 		--r: 20px;
 		position: absolute;
 		z-index: 2;
-		left: 0;
+		inset-inline-start: 0;
 		bottom: 28px;
 		width: min(260px, 70%);
 		background: color-mix(in oklab, var(--surface) 60%, transparent);
-		transition: translate 0.9s var(--ease);
 	}
 	.now .core {
 		padding: 16px 18px;
@@ -201,20 +213,29 @@
 		font-size: 0.8125rem;
 		color: var(--muted);
 	}
-	/* Fan out on hover */
-	.stack:hover .front {
-		rotate: 0deg;
-		translate: -6px 0;
-	}
-	.stack:hover .back {
-		rotate: 12deg;
-		translate: 18px -8px;
-	}
-	.stack:hover .now {
-		translate: -10px -6px;
-	}
 
 	@media (prefers-reduced-motion: no-preference) {
+		.front,
+		.back {
+			transition:
+				rotate 0.9s var(--ease),
+				translate 0.9s var(--ease);
+		}
+		.now {
+			transition: translate 0.9s var(--ease);
+		}
+		/* Fan out on hover */
+		.stack:hover .front {
+			rotate: 0deg;
+			translate: -6px 0;
+		}
+		.stack:hover .back {
+			rotate: 12deg;
+			translate: 18px -8px;
+		}
+		.stack:hover .now {
+			translate: -10px -6px;
+		}
 		.fade {
 			animation: rise 1s var(--ease) var(--t) both;
 		}
@@ -226,14 +247,12 @@
 		from {
 			opacity: 0;
 			translate: 0 40px;
-			filter: blur(10px);
 		}
 	}
 	@keyframes drop {
 		from {
 			opacity: 0;
 			transform: translateY(60px) scale(0.94);
-			filter: blur(8px);
 		}
 	}
 

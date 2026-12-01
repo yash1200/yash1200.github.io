@@ -11,7 +11,7 @@
 	}
 </script>
 
-<section id="stack">
+<section id="stack" tabindex="-1">
 	<div class="container">
 		<h2 {@attach reveal()}>Tools I reach for</h2>
 
@@ -19,7 +19,7 @@
 			{#each stack as g, i (g.group)}
 				<div class="card c{i} tint shell" {@attach reveal(i)}>
 					<h3>{g.group}</h3>
-					<ul class="tools">
+					<ul class="tools" role="list">
 						{#each g.items as icon (icon.slug)}
 							<li style="--brand: {brand(icon.hex)}">
 								<Logo {icon} size={28} />
@@ -28,7 +28,7 @@
 						{/each}
 					</ul>
 					{#if g.skills}
-						<ul class="skills">
+						<ul class="skills" role="list">
 							{#each g.skills as skill (skill)}
 								<li>{skill}</li>
 							{/each}
@@ -108,15 +108,11 @@
 		padding: 16px 6px 14px;
 		border-radius: 12px;
 		text-align: center;
-		transition:
-			background-color 0.3s var(--ease),
-			translate 0.4s var(--ease);
+		transition: background-color 0.3s var(--ease);
 	}
 	.tools li :global(svg) {
 		color: var(--muted);
-		transition:
-			color 0.3s var(--ease),
-			scale 0.4s var(--ease);
+		transition: color 0.3s var(--ease);
 	}
 	.tools span {
 		font-size: 0.8125rem;
@@ -126,11 +122,27 @@
 	}
 	.tools li:hover {
 		background: var(--surface-2);
-		translate: 0 -2px;
 	}
 	.tools li:hover :global(svg) {
 		color: var(--brand);
-		scale: 1.1;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.tools li {
+			transition:
+				background-color 0.3s var(--ease),
+				translate 0.4s var(--ease);
+		}
+		.tools li :global(svg) {
+			transition:
+				color 0.3s var(--ease),
+				scale 0.4s var(--ease);
+		}
+		.tools li:hover {
+			translate: 0 -2px;
+		}
+		.tools li:hover :global(svg) {
+			scale: 1.1;
+		}
 	}
 	.tools li:hover span {
 		color: var(--text);
@@ -151,7 +163,7 @@
 		font-size: 0.75rem;
 	}
 
-	@media (max-width: 1023px) {
+	@container (max-width: 975px) {
 		.c0,
 		.c1,
 		.c2,
@@ -162,7 +174,7 @@
 			grid-column: span 12;
 		}
 	}
-	@media (max-width: 767px) {
+	@container (max-width: 735px) {
 		.grid {
 			grid-template-columns: 1fr;
 		}

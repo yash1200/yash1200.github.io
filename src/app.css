@@ -12,13 +12,18 @@
 	--accent-text: #855700;
 	--accent-soft: rgb(210 156 42 / 0.16);
 	--on-accent: #1b1609;
+	--sage: #8ea8a1;
 	--shadow: 0 1px 2px rgb(27 35 42 / 0.06), 0 14px 36px -14px rgb(27 35 42 / 0.22);
+	--shadow-deep: rgb(8 12 16 / 0.4);
+	--sheen: rgb(255 255 255 / 0.06);
+	--ico-fill: rgb(0 0 0 / 0.12);
+	--icon-drop: rgb(0 0 0 / 0.28);
 	--radius: 22px;
 	--shell: color-mix(in oklab, var(--text) 5%, var(--bg));
 	--ease: cubic-bezier(0.32, 0.72, 0, 1);
 	--font: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
 	--mono: 'Geist Mono Variable', ui-monospace, monospace;
-	color-scheme: light;
+	color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -34,15 +39,17 @@
 		--accent-soft: rgb(226 167 52 / 0.14);
 		--on-accent: #1b1609;
 		--shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 40px -16px rgb(0 0 0 / 0.55);
-		color-scheme: dark;
 	}
 }
 
-*,
-*::before,
-*::after {
-	box-sizing: border-box;
-	margin: 0;
+/* Layered so any component rule overrides it */
+@layer reset {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+		margin: 0;
+	}
 }
 
 html {
@@ -56,9 +63,20 @@ body {
 	color: var(--text);
 	font-family: var(--font);
 	font-size: 1rem;
+	font-size-adjust: from-font;
 	line-height: 1.6;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
+p,
+li {
+	text-wrap: pretty;
 }
 
 a {
@@ -81,10 +99,24 @@ ul {
 	color: var(--on-accent);
 }
 
+/* --accent-text, not --accent: the gold is only ~2.2:1 on the light background */
 :focus-visible {
-	outline: 2px solid var(--accent);
+	outline: 2px solid var(--accent-text);
 	outline-offset: 3px;
 	border-radius: 6px;
+}
+/* Skip-link and anchor targets take focus programmatically; no ring on the whole section */
+[tabindex='-1']:focus {
+	outline: none;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 .container {
@@ -92,6 +124,7 @@ ul {
 	max-width: 1200px;
 	margin-inline: auto;
 	padding-inline: 24px;
+	container-type: inline-size;
 }
 
 @media (max-width: 767px) {
@@ -105,7 +138,7 @@ section {
 }
 
 h2 {
-	font-size: clamp(2.25rem, 5vw, 3.75rem);
+	font-size: clamp(2.25rem, 1.125rem + 3.5vw, 3.75rem);
 	font-weight: 600;
 	letter-spacing: -0.045em;
 	line-height: 1;
@@ -117,11 +150,11 @@ h2 {
    shell stays concentric with the card. Cards set --ring to recolour the outer edge. */
 .shell {
 	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.05),
+		inset 0 1px 0 var(--sheen),
 		inset 0 0 0 1px var(--line),
 		0 0 0 6px var(--shell),
 		0 0 0 7px var(--ring, var(--line)),
-		0 40px 80px -48px rgb(8 12 16 / 0.4);
+		0 40px 80px -48px var(--shadow-deep);
 }
 
 /* Card tint: glass sage to marigold, both sampled from the profile photo.
@@ -130,7 +163,7 @@ h2 {
 .tint {
 	background: linear-gradient(
 		var(--tint-angle, 135deg),
-		color-mix(in oklab, #8ea8a1 var(--tint-cool, 14%), var(--surface)) 0%,
+		color-mix(in oklab, var(--sage) var(--tint-cool, 14%), var(--surface)) 0%,
 		var(--surface) var(--tint-mid, 45%),
 		color-mix(in oklab, var(--accent) var(--tint-warm, 18%), var(--surface)) 100%
 	);
@@ -141,22 +174,18 @@ h2 {
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
-	height: 50px;
+	min-block-size: 50px;
 	padding-inline: 22px;
 	border-radius: 999px;
 	font-weight: 500;
 	white-space: nowrap;
 	transition:
-		transform 0.5s var(--ease),
 		background-color 0.4s var(--ease),
 		border-color 0.4s var(--ease);
 }
 .btn:has(.ico) {
-	padding-right: 7px;
+	padding-inline-end: 7px;
 	gap: 14px;
-}
-.btn:active {
-	transform: scale(0.98);
 }
 .btn .ico {
 	display: grid;
@@ -164,11 +193,24 @@ h2 {
 	width: 36px;
 	height: 36px;
 	border-radius: 999px;
-	background: rgb(0 0 0 / 0.12);
-	transition: transform 0.6s var(--ease);
+	background: var(--ico-fill);
 }
-.btn:hover .ico {
-	transform: translate(3px, -1px) scale(1.06);
+@media (prefers-reduced-motion: no-preference) {
+	.btn {
+		transition:
+			transform 0.5s var(--ease),
+			background-color 0.4s var(--ease),
+			border-color 0.4s var(--ease);
+	}
+	.btn:active {
+		transform: scale(0.98);
+	}
+	.btn .ico {
+		transition: transform 0.6s var(--ease);
+	}
+	.btn:hover .ico {
+		transform: translate(3px, -1px) scale(1.06);
+	}
 }
 .btn-primary {
 	background: var(--accent);
@@ -197,12 +239,12 @@ h2 {
 	background: color-mix(in oklab, var(--text) 5%, transparent);
 	box-shadow:
 		inset 0 0 0 1px var(--line),
-		0 40px 80px -40px rgb(8 12 16 / 0.35);
+		0 40px 80px -40px var(--shadow-deep);
 }
 .bezel > .core {
 	border-radius: calc(var(--r) - var(--pad));
 	overflow: hidden;
-	box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.12);
+	box-shadow: inset 0 1px 1px var(--sheen);
 }
 
 /* Scroll reveal, driven by the reveal attachment. A keyframe (not a transition) so it
@@ -219,7 +261,6 @@ h2 {
 	from {
 		opacity: 0;
 		translate: 0 40px;
-		filter: blur(8px);
 	}
 }
 
@@ -227,11 +268,15 @@ h2 {
 	html {
 		scroll-behavior: auto;
 	}
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
+}
+
+/* Windows High Contrast drops backgrounds and box-shadows, so give edges a real line */
+@media (forced-colors: active) {
+	.btn-primary {
+		border: 1px solid ButtonText;
+	}
+	.shell:not(:focus-visible),
+	.bezel {
+		outline: 1px solid CanvasText;
 	}
 }

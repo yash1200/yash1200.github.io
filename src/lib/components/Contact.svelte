@@ -14,23 +14,30 @@
 	const icons = { GitHub: GithubLogo, LinkedIn: LinkedinLogo, X: XLogo, Medium: MediumLogo, Instagram: InstagramLogo };
 
 	let copied = $state(false);
-	let failed = $state(false);
+	let status = $state('');
+	let last = '';
 	let timer: ReturnType<typeof setTimeout>;
 
+	// The result goes to a role="status" sibling: a live region inside a button isn't reliably announced
 	async function copy() {
+		let ok = true;
 		try {
 			await navigator.clipboard.writeText(email);
-			copied = true;
-			failed = false;
 		} catch {
-			failed = true;
+			ok = false;
 		}
+		copied = ok;
+		status = '';
+		let message = ok ? 'Copied' : 'Copy failed';
+		if (message === last) message += ' '; // VoiceOver skips a repeat of the same text
+		last = message;
+		requestAnimationFrame(() => (status = message));
 		clearTimeout(timer);
-		timer = setTimeout(() => ((copied = false), (failed = false)), 2000);
+		timer = setTimeout(() => ((copied = false), (status = '')), 2000);
 	}
 </script>
 
-<section id="contact">
+<section id="contact" tabindex="-1">
 	<div class="container">
 		<div class="panel tint shell" {@attach reveal()}>
 			<div class="main">
@@ -38,22 +45,24 @@
 				<p class="lede">Email is the fastest way to reach me about a role, a project or anything else.</p>
 				<a class="email" href="mailto:{email}">{email}</a>
 				<div class="actions">
-					<a class="btn btn-primary" href="mailto:{email}">Email me <span class="ico"><EnvelopeSimple size={16} weight="bold" /></span></a>
-					<button class="btn btn-ghost" onclick={copy} aria-live="polite">
-						{#if copied}<Check size={18} weight="bold" /> Copied{:else if failed}Copy failed{:else}<Copy size={18} weight="light" /> Copy address{/if}
+					<a class="btn btn-primary" href="mailto:{email}">Email me <span class="ico"><EnvelopeSimple size={16} weight="bold" aria-hidden="true" /></span></a>
+					<button type="button" class="btn btn-ghost" onclick={copy}>
+						{#if copied}<Check size={18} weight="bold" aria-hidden="true" />{:else}<Copy size={18} weight="light" aria-hidden="true" />{/if}
+						Copy address
 					</button>
+					<span class="status" role="status">{status}</span>
 				</div>
 			</div>
 
-			<ul class="socials">
+			<ul class="socials" role="list">
 				{#each socials as s, i (s.label)}
 					{@const Icon = icons[s.label]}
 					<li {@attach reveal(i + 1)}>
 						<a href={s.href} target="_blank" rel="noreferrer">
-							<Icon size={22} weight="light" />
+							<Icon size={22} weight="light" aria-hidden="true" />
 							<span class="name">{s.label}</span>
 							<span class="handle">{s.handle}</span>
-							<ArrowUpRight size={16} class="arrow" />
+							<ArrowUpRight size={16} class="arrow" aria-hidden="true" />
 						</a>
 					</li>
 				{/each}
@@ -61,10 +70,6 @@
 		</div>
 	</div>
 </section>
-
-<footer class="container">
-	<p>© {new Date().getFullYear()} Yash Johri</p>
-</footer>
 
 <style>
 	.panel {
@@ -83,25 +88,41 @@
 		font-size: 1.0625rem;
 	}
 	.email {
+		position: relative;
 		display: inline-block;
 		margin-top: 40px;
-		font-size: clamp(1.375rem, 3.2vw, 2.5rem);
+		font-size: clamp(1.375rem, 0.6875rem + 2.3vw, 2.5rem);
 		font-weight: 600;
 		letter-spacing: -0.035em;
 		line-height: 1.2;
 		overflow-wrap: anywhere;
-		background: linear-gradient(var(--accent), var(--accent)) left bottom / 0% 2px no-repeat;
-		transition:
-			background-size 0.6s var(--ease),
-			color 0.3s var(--ease);
+		transition: color 0.3s var(--ease);
+	}
+	/* Underline grows with scale (compositor-only) rather than background-size */
+	.email::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 0;
+		height: 2px;
+		background: var(--accent);
+		scale: 0 1;
+		transform-origin: left;
 	}
 	.email:hover {
 		color: var(--accent-text);
-		background-size: 100% 2px;
+	}
+	.email:hover::after {
+		scale: 1 1;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.email::after {
+			transition: scale 0.6s var(--ease);
+		}
 	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 12px;
 		margin-top: 28px;
 	}
@@ -109,6 +130,10 @@
 		font: inherit;
 		background: none;
 		cursor: pointer;
+	}
+	.status {
+		color: var(--muted);
+		font-size: 0.875rem;
 	}
 
 	.socials {
@@ -129,7 +154,6 @@
 	.name {
 		color: var(--text);
 		font-weight: 500;
-		transition: translate 0.4s var(--ease);
 	}
 	.handle {
 		font-family: var(--mono);
@@ -137,35 +161,47 @@
 	}
 	.socials :global(.arrow) {
 		opacity: 0;
-		translate: -6px 0;
-		transition:
-			opacity 0.3s var(--ease),
-			translate 0.4s var(--ease);
+		transition: opacity 0.3s var(--ease);
 	}
 	.socials a:hover {
 		color: var(--accent-text);
 	}
-	.socials a:hover .name {
-		translate: 4px 0;
-	}
 	.socials a:hover :global(.arrow),
 	.socials a:focus-visible :global(.arrow) {
 		opacity: 1;
-		translate: 0 0;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.name {
+			transition: translate 0.4s var(--ease);
+		}
+		.socials :global(.arrow) {
+			translate: -6px 0;
+			transition:
+				opacity 0.3s var(--ease),
+				translate 0.4s var(--ease);
+		}
+		.socials a:hover .name {
+			translate: 4px 0;
+		}
+		.socials a:hover :global(.arrow),
+		.socials a:focus-visible :global(.arrow) {
+			translate: 0 0;
+		}
+	}
+	/* No hover on touch screens, so the arrows are always shown there */
+	@media (hover: none) {
+		.socials :global(.arrow) {
+			opacity: 1;
+			translate: 0 0;
+		}
 	}
 
-	footer {
-		padding-block: 28px 40px;
-		color: var(--muted);
-		font-size: 0.875rem;
-	}
-
-	@media (max-width: 899px) {
+	@container (max-width: 851px) {
 		.panel {
 			grid-template-columns: 1fr;
 		}
 	}
-	@media (max-width: 479px) {
+	@container (max-width: 447px) {
 		.handle {
 			display: none;
 		}
