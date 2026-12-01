@@ -38,8 +38,8 @@ export const experience = [
 		period: 'May 2026 - Present',
 		place: '',
 		points: [
-			'Evaluate and **rank model outputs to improve Grok**, across JavaScript, TypeScript, Python and Rust.',
-			'Built **Mystique**, a universal desktop database viewer for SQL and MongoDB, for the trace analysis project using **Tauri, Svelte and Rust**.'
+			'Evaluate and rank model outputs to improve **Grok**, across JavaScript, TypeScript, Python and Rust.',
+			'Built **Mystique**, a desktop database viewer for SQL and MongoDB, for the trace analysis project using Tauri, Svelte and Rust.'
 		],
 		tech: ['Tauri', 'Svelte', 'Rust', 'TypeScript', 'Python']
 	},
@@ -49,12 +49,12 @@ export const experience = [
 		period: 'Jul 2023 - Present',
 		place: 'Pune',
 		points: [
-			'Built the **payment service** in NestJS with **Razorpay and PhonePe**.',
-			'Built the **content pipeline** that turns a chapter into modules, level-matched questions and narrated videos (LLM scripts, TTS, LTX-2.5 on H100s).',
-			'Architected **AI doubt solving**: text, photo and voice questions get streamed text and audio answers via **RAG** over NCERT and other books.',
-			'Shipped **Hindi-to-English translation** of video, audio and text in each teacher\'s own voice, with up to **90% audio-video sync accuracy**.',
-			'**Fine-tuned rumik-oss-1** with LoRA on teachers\' voices; a **FastAPI GPU server** streams Hindi-English speech and hot-swaps voices.',
-			'Built core **microservices** (rule engine, notifications, content), the admin panel, CMS and landing page.'
+			'Built the payment service in NestJS with **Razorpay and PhonePe**.',
+			'Built the content pipeline that turns a chapter into modules, level-matched questions and narrated videos (LLM scripts, TTS, LTX-2.5 on H100s).',
+			'Architected AI doubt solving: text, photo and voice questions get streamed text and audio answers via **RAG** over NCERT and other books.',
+			'Shipped Hindi-to-English translation of video, audio and text in each teacher\'s own voice, with up to **90%** audio-video sync accuracy.',
+			'Fine-tuned **rumik-oss-1** with LoRA on teachers\' voices; a FastAPI GPU server streams Hindi-English speech and hot-swaps voices.',
+			'Built core microservices (rule engine, notifications, content), the admin panel, CMS and landing page.'
 		],
 		tech: ['NestJS', 'SvelteKit', 'Rust', 'FastAPI', 'PyTorch', 'AWS', 'GCP']
 	},
@@ -64,8 +64,8 @@ export const experience = [
 		period: 'Mar 2023 - Jun 2023',
 		place: 'Gurugram',
 		points: [
-			'Built the **social platform\'s frontend** in Svelte while **managing a team of 2** across frontend and backend.',
-			'Integrated **Razorpay payments** with a Go backend; designed, built and deployed production APIs on **GCP**.'
+			'Built the social platform\'s frontend in Svelte while managing a **team of 2** across frontend and backend.',
+			'Integrated **Razorpay** payments with a Go backend; designed, built and deployed production APIs on GCP.'
 		],
 		tech: ['Svelte', 'Go', 'TypeScript', 'Dgraph', 'Firebase', 'GCP']
 	},
@@ -75,9 +75,9 @@ export const experience = [
 		period: 'Mar 2021 - Feb 2023',
 		place: 'Delhi',
 		points: [
-			'**Led a team of 4 engineers** on a desktop photo-culling product, owning feature delivery, code reviews and codebase health.',
-			'Built the **marketing site in Next.js** and integrated **Stripe** to manage subscription plans.',
-			'Cut startup time and **unnecessary re-renders** with caching and better state management.'
+			'Led a **team of 4** engineers on a desktop photo-culling product and owned feature delivery and code reviews.',
+			'Built the marketing site in Next.js and integrated **Stripe** to manage subscription plans.',
+			'Cut startup time and unnecessary re-renders with caching and better state management.'
 		],
 		tech: ['Electron', 'React', 'Next.js', 'Node.js', 'Tailwind', 'Firebase']
 	},
@@ -96,7 +96,7 @@ export const experience = [
 export const projects = [
 	{
 		name: 'Mystique',
-		blurb: 'A calm, fast desktop client for your databases. Browse and edit data, ER diagrams, a query editor with an optional agent, and live server metrics.',
+		blurb: 'A fast desktop client for SQL and MongoDB databases. Browse and edit data, view ER diagrams, write queries with an optional agent, and watch live server metrics.',
 		tags: ['Tauri', 'Svelte', 'Rust', 'SQL + MongoDB'],
 		image: '/mystique.png',
 		href: 'https://github.com/yash1200/mystique'

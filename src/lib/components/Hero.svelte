@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { email } from '#lib/content.js'
-	import ArrowUpRight from 'phosphor-svelte/lib/ArrowUpRight'
+	import EnvelopeSimple from 'phosphor-svelte/lib/EnvelopeSimple'
 	import GithubLogo from 'phosphor-svelte/lib/GithubLogo'
 </script>
 
@@ -11,12 +11,12 @@
 			<h1 class="fade" style="--t: 90ms">Yash<br />Johri</h1>
 			<p class="sub fade" style="--t: 220ms">
 				7 years shipping payment systems, AI tutors, and voice and video
-				pipelines for fast-moving startups. Two-time ACM-ICPC Regionalist.
+				pipelines for startups. Two-time ACM-ICPC Regionalist.
 			</p>
 			<div class="ctas fade" style="--t: 340ms">
 				<a class="btn btn-primary" href="mailto:{email}">
 					Email me <span class="ico"
-						><ArrowUpRight size={16} weight="bold" /></span
+						><EnvelopeSimple size={16} weight="bold" /></span
 					>
 				</a>
 				<a

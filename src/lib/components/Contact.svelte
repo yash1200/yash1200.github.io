@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Copy from 'phosphor-svelte/lib/Copy';
 	import Check from 'phosphor-svelte/lib/Check';
+	import EnvelopeSimple from 'phosphor-svelte/lib/EnvelopeSimple';
 	import ArrowUpRight from 'phosphor-svelte/lib/ArrowUpRight';
 	import GithubLogo from 'phosphor-svelte/lib/GithubLogo';
 	import LinkedinLogo from 'phosphor-svelte/lib/LinkedinLogo';
@@ -34,10 +35,10 @@
 		<div class="panel tint shell" {@attach reveal()}>
 			<div class="main">
 				<h2>Get in touch</h2>
-				<p class="lede">Have a role, a project or a question? Email is the fastest way to reach me.</p>
+				<p class="lede">Email is the fastest way to reach me about a role, a project or anything else.</p>
 				<a class="email" href="mailto:{email}">{email}</a>
 				<div class="actions">
-					<a class="btn btn-primary" href="mailto:{email}">Email me <span class="ico"><ArrowUpRight size={16} weight="bold" /></span></a>
+					<a class="btn btn-primary" href="mailto:{email}">Email me <span class="ico"><EnvelopeSimple size={16} weight="bold" /></span></a>
 					<button class="btn btn-ghost" onclick={copy} aria-live="polite">
 						{#if copied}<Check size={18} weight="bold" /> Copied{:else if failed}Copy failed{:else}<Copy size={18} weight="light" /> Copy address{/if}
 					</button>

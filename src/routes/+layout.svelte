@@ -10,13 +10,13 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<title>Yash Johri, Full-stack & AI Engineer</title>
+	<title>Yash Johri, full-stack & AI engineer</title>
 	<meta
 		name="description"
-		content="Yash Johri is a senior full-stack and AI engineer building web, desktop and AI products end to end."
+		content="Yash Johri is a senior full-stack and AI engineer building web, desktop and AI products."
 	/>
-	<meta property="og:title" content="Yash Johri, Full-stack & AI Engineer" />
-	<meta property="og:description" content="Payment systems, AI tutors, and voice and video pipelines, built end to end." />
+	<meta property="og:title" content="Yash Johri, full-stack & AI engineer" />
+	<meta property="og:description" content="Yash Johri builds payment systems, AI tutors, and voice and video pipelines end to end." />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://yash1200.github.io/" />
 	<meta property="og:image" content="https://yash1200.github.io/profile.jpg" />
